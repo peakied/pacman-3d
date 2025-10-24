@@ -1,7 +1,7 @@
 "# pacman-3d" 
 ## Gameplay
 
-![demo video](./gameplay.mp4)
+https://github.com/user-attachments/assets/28c89e1d-e759-44f0-a7a7-3d1aa14ece75
 
 > Click the video to play the gameplay demo.
 
