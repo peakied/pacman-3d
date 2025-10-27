@@ -1,7 +1,7 @@
 "# pacman-3d" 
 ## Gameplay
 
-https://github.com/user-attachments/assets/28c89e1d-e759-44f0-a7a7-3d1aa14ece75
+https://github.com/user-attachments/assets/f1d03e65-64de-4728-acbb-309ae3ec89d7
 
 > Click the video to play the gameplay demo.
 
