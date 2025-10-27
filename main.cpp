@@ -39,6 +39,10 @@ Camera camera(glm::vec3(0.0f, 3.0f, 8.0f));
 float deltaTime = 0.0f;
 float lastFrame = 0.0f;
 
+// Crystal rotation
+float crystalRotation = 0.0f;
+const float CRYSTAL_ROTATION_SPEED = 45.0f; // degrees per second
+
 // player data
 glm::vec3 playerPos(0.0f, 0.0f, 0.0f);
 glm::vec3 playerFront(0.0f, 0.0f, -1.0f);
@@ -846,6 +850,12 @@ int main() {
         deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
 
+        // Update crystal rotation
+        crystalRotation += CRYSTAL_ROTATION_SPEED * deltaTime;
+        if (crystalRotation > 360.0f) {
+            crystalRotation -= 360.0f;
+        }
+
         processInput(window, deltaTime);
 
         // Only update enemies if game is not won
@@ -857,7 +867,7 @@ int main() {
         }
 
         // Camera follows player (positioned higher and looking down)
-        glm::vec3 camOffset = -playerFront * 6.0f + glm::vec3(0, 6, 0);
+        glm::vec3 camOffset = -playerFront * 6.0f + glm::vec3(0, 8, 0);
         camera.Position = playerPos + camOffset;
         camera.Front = glm::normalize(playerPos - camera.Position);
 
@@ -912,8 +922,9 @@ int main() {
         for (size_t i = 0; i < crystals.size(); ++i) {
             if (crystalCollected[i]) continue;
             glm::mat4 m = glm::mat4(1.0f);
-            m = glm::translate(m, crystals[i]);
-            m = glm::translate(m, glm::vec3(6.0f, 0.0f, 0.0f)); // Offset correction if needed
+            m = glm::translate(m, crystals[i]); // Move to crystal position
+            m = glm::rotate(m, glm::radians(crystalRotation), glm::vec3(0.0f, 1.0f, 0.0f)); // Rotate around Y-axis
+            m = glm::translate(m, glm::vec3(6.0f, 0.0f, 0.0f)); // Apply model offset
             m = glm::scale(m, glm::vec3(CRYSTAL_SCALE));
             shader.setMat4("model", m);
             crystalModel.Draw(shader);
